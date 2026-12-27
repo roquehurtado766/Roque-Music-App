@@ -1,14 +1,13 @@
 {
   "name": "Roque Music App",
   "short_name": "Roque Music",
-  "description": "Reproductor musical PWA offline con glassmorphism neón, ecualizador de 10 bandas, rueda BAJO, letras sincronizadas y fondo personalizable.",
+  "description": "Reproductor PWA offline con EQ de 10 bandas, rueda BAJO, listas personalizadas y biblioteca local.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0b0714",
   "theme_color": "#9b5cff",
-  "categories": ["music", "entertainment"],
   "icons": [
     {
       "src": "./icon-192.png",
