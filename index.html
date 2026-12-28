@@ -14,88 +14,272 @@
       --glow: rgba(184, 77, 255, 0.65);
       --glow-intensity: 1.25;
       --card-border: rgba(255, 255, 255, 0.16);
-      --surface: rgba(18, 11, 34, 0.72);
+      --surface: rgba(18, 11, 34, 0.78);
       --text: #f7f4ff;
       --muted: #b8add6;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      margin: 0; width: 100%; height: 100dvh; overflow: hidden;
-      background: #07050e; color: var(--text);
-      font-family: system-ui, -apple-system, sans-serif;
-      display: flex; align-items: center; justify-content: center;
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      max-width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: #07050e;
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .bg-layer {
-      position: fixed; inset: 0; z-index: 0;
+      position: fixed;
+      inset: 0;
+      z-index: 0;
       background: radial-gradient(circle at 20% 10%, rgba(184,77,255,0.42), transparent 45%),
                   radial-gradient(circle at 85% 20%, rgba(0,245,255,0.28), transparent 45%),
                   linear-gradient(165deg, #16092d 0%, #0d081a 55%, #07050d 100%);
     }
+
     .bg-photo {
-      position: fixed; inset: 0; z-index: 1; opacity: 0;
-      background-size: cover; background-position: center; pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      opacity: 0;
+      background-size: cover;
+      background-position: center;
+      pointer-events: none;
     }
+
     .bg-photo.active { opacity: 0.42; }
+
     .app-frame {
-      position: relative; z-index: 2; width: 100%; max-width: 430px; height: 100dvh;
-      display: grid; grid-template-rows: auto auto auto minmax(110px, 1fr) auto auto auto;
-      gap: 7px; padding: 10px 12px max(10px, env(safe-area-inset-bottom));
-      background: var(--surface); backdrop-filter: blur(18px);
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 430px;
+      min-width: 0;
+      height: 100dvh;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: auto auto auto minmax(96px, 1fr) auto auto auto;
+      gap: 6px;
+      padding: 8px 10px max(8px, env(safe-area-inset-bottom));
+      background: var(--surface);
+      backdrop-filter: blur(18px);
       border: 1px solid var(--card-border);
     }
+
     @media (min-width: 520px) {
-      .app-frame { height: min(94dvh, 880px); border-radius: 28px; }
+      .app-frame {
+        height: min(94dvh, 880px);
+        border-radius: 28px;
+      }
     }
+
     .glass {
-      background: rgba(255,255,255,0.06); border: 1px solid var(--card-border);
-      border-radius: 14px; padding: 7px 9px;
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 6px 8px;
     }
-    .row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+    }
+
     .btn {
-      border: 1px solid var(--card-border); background: rgba(255,255,255,0.09);
-      color: #fff; border-radius: 10px; padding: 5px 9px; font-size: 11px; cursor: pointer;
+      flex-shrink: 0;
+      border: 1px solid var(--card-border);
+      background: rgba(255,255,255,0.09);
+      color: #fff;
+      border-radius: 10px;
+      padding: 5px 8px;
+      font-size: 11px;
+      cursor: pointer;
+      white-space: nowrap;
     }
+
     .btn.primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #090512; font-weight: 800; border: none;
+      color: #090512;
+      font-weight: 800;
+      border: none;
     }
-    .tabs { display: flex; gap: 6px; }
+
+    .tabs { display: flex; gap: 5px; min-width: 0; }
     .tab.active { border-color: var(--accent-2); color: var(--accent-2); }
-    .library-box { overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+
+    .library-box {
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-height: 0;
+    }
+
     .song-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      padding: 6px 8px; border-radius: 10px; background: rgba(255,255,255,0.04);
-      cursor: pointer; font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.04);
+      cursor: pointer;
+      font-size: 12px;
     }
-    .song-item.active { background: rgba(184,77,255,0.24); border: 1px solid var(--accent-2); }
-    .bands { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; height: 64px; align-items: end; }
-    .band { display: flex; flex-direction: column; align-items: center; }
-    .band input { writing-mode: vertical-lr; direction: rtl; width: 14px; height: 48px; accent-color: var(--accent-2); }
-    .band span { font-size: 8px; color: var(--muted); }
-    .eq-foot { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 6px; align-items: center; margin-top: 6px; }
+
+    .song-item.active {
+      background: rgba(184,77,255,0.24);
+      border: 1px solid var(--accent-2);
+    }
+
+    .song-title {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .bands {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 2px;
+      height: 58px;
+      align-items: end;
+      width: 100%;
+    }
+
+    .band {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .band input {
+      writing-mode: vertical-lr;
+      direction: rtl;
+      width: 12px;
+      height: 44px;
+      accent-color: var(--accent-2);
+    }
+
+    .band span {
+      font-size: 7.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .eq-foot {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) 48px;
+      gap: 5px;
+      align-items: center;
+      margin-top: 5px;
+      width: 100%;
+    }
+
+    .knob-box {
+      min-width: 0;
+      padding: 3px 4px;
+      text-align: center;
+    }
+
+    .knob-box input {
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+    }
+
     .bass-wheel {
-      width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--accent-2);
-      background: rgba(0,245,255,0.16); color: #fff; font-size: 9px; font-weight: 800;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: ns-resize;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-2);
+      background: rgba(0,245,255,0.16);
+      color: #fff;
+      font-size: 8px;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: ns-resize;
+      padding: 0;
     }
-    .transport { display: flex; align-items: center; justify-content: space-around; }
+
+    .transport {
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      gap: 8px;
+      width: 100%;
+    }
+
     .play-btn {
-      width: 54px; height: 54px; border-radius: 50%; border: none; font-size: 20px; font-weight: 900;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #090512; cursor: pointer;
+      flex-shrink: 0;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: none;
+      font-size: 20px;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #090512;
+      cursor: pointer;
       box-shadow: 0 0 calc(22px * var(--glow-intensity)) var(--glow);
     }
+
     .drawer {
-      position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,0.72);
-      display: none; align-items: flex-end; justify-content: center;
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: rgba(0,0,0,0.72);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
     }
+
     .drawer.open { display: flex; }
+
     .drawer-sheet {
-      width: 100%; max-width: 430px; background: #120a24; border-radius: 22px 22px 0 0;
-      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      width: 100%;
+      max-width: 430px;
+      background: #120a24;
+      border-radius: 22px 22px 0 0;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
+
     select, input[type="text"] {
-      background: rgba(255,255,255,0.08); color: #fff; border: 1px solid var(--card-border);
-      border-radius: 8px; padding: 4px 7px; font-size: 11px;
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 4px 6px;
+      font-size: 11px;
+      min-width: 0;
+      max-width: 96px;
     }
   </style>
 </head>
@@ -106,17 +290,17 @@
   <main class="app-frame">
     <header class="row">
       <button class="btn" id="prevTop">‹</button>
-      <div style="text-align:center;">
-        <div style="font-weight:800;font-size:13px;">Roque Music App</div>
-        <div id="statusText" style="font-size:9px;color:var(--accent-2);">Listo · Toca ▶ o carga música</div>
+      <div style="min-width:0;text-align:center;">
+        <div style="font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Roque Music App</div>
+        <div id="statusText" style="font-size:9px;color:var(--accent-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Cargando biblioteca...</div>
       </div>
       <button class="btn" id="openMenu">⋯</button>
     </header>
 
     <section class="glass row">
       <div style="min-width:0;flex:1;">
-        <div id="trackTitle" style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Luz de Neón (Synth Offline)</div>
-        <div id="trackArtist" style="font-size:10px;color:var(--muted);">Roque</div>
+        <div id="trackTitle" style="font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Luz de Neón (Synth Offline)</div>
+        <div id="trackArtist" style="font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Roque</div>
       </div>
       <button class="btn primary" id="grantFolderBtn">Carpeta</button>
       <label class="btn">+ Música<input type="file" id="pickSongs" accept="audio/*" multiple hidden /></label>
@@ -128,7 +312,7 @@
         <button class="btn tab" id="tabLists">Listas</button>
       </div>
       <div class="row">
-        <input type="text" id="newPlaylistName" placeholder="Nueva lista..." style="width:105px;" />
+        <input type="text" id="newPlaylistName" placeholder="Nueva lista..." />
         <button class="btn" id="createPlaylistBtn">Crear</button>
       </div>
     </section>
@@ -138,17 +322,17 @@
     <section class="glass">
       <div class="bands" id="bands"></div>
       <div class="eq-foot">
-        <div class="glass" style="padding:4px;text-align:center;">
-          <div style="font-size:9px;color:var(--muted);">GRAVES</div>
-          <input type="range" id="knobLow" min="-12" max="12" value="2" style="width:100%;" />
+        <div class="glass knob-box">
+          <div style="font-size:8.5px;color:var(--muted);">GRAVES</div>
+          <input type="range" id="knobLow" min="-12" max="12" value="2" />
         </div>
-        <div class="glass" style="padding:4px;text-align:center;">
-          <div style="font-size:9px;color:var(--muted);">MEDIOS</div>
-          <input type="range" id="knobMid" min="-12" max="12" value="0" style="width:100%;" />
+        <div class="glass knob-box">
+          <div style="font-size:8.5px;color:var(--muted);">MEDIOS</div>
+          <input type="range" id="knobMid" min="-12" max="12" value="0" />
         </div>
-        <div class="glass" style="padding:4px;text-align:center;">
-          <div style="font-size:9px;color:var(--muted);">AGUDOS</div>
-          <input type="range" id="knobHigh" min="-12" max="12" value="2" style="width:100%;" />
+        <div class="glass knob-box">
+          <div style="font-size:8.5px;color:var(--muted);">AGUDOS</div>
+          <input type="range" id="knobHigh" min="-12" max="12" value="2" />
         </div>
         <button class="bass-wheel" id="bassWheel"><span>BAJO</span><strong id="bassVal">50%</strong></button>
       </div>
@@ -175,10 +359,11 @@
         <strong>Ajustes · Roque Music App</strong>
         <button class="btn" id="closeMenu">Cerrar</button>
       </div>
-      <div class="row">
+      <div class="row" style="flex-wrap:wrap;">
         <label class="btn">Fondo<input type="file" id="bgInput" accept="image/*" hidden /></label>
         <button class="btn" id="clearBg">Quitar fondo</button>
         <button class="btn" id="regrantBtn">Reautorizar carpeta</button>
+        <button class="btn" id="clearLibraryBtn">Vaciar guardadas</button>
       </div>
       <label style="font-size:11px;">Volumen <input type="range" id="volInput" min="0" max="1" step="0.02" value="0.9" style="width:100%;" /></label>
     </div>
@@ -190,7 +375,7 @@
 
     const state = {
       tab: "songs",
-      tracks: [], // { id, title, artist, url }
+      tracks: [],
       playlists: { "Favoritos": [] },
       activePlaylist: null,
       currentIndex: -1,
@@ -205,11 +390,14 @@
     let ctx, mediaSource, filters = [], bassFilter, compressor, gainNode;
     let synthInterval = null, synthStep = 0;
 
-    // IndexedDB para guardar el permiso de carpeta (FileSystemDirectoryHandle)
-    function openHandleDB() {
+    function openAppDB() {
       return new Promise((resolve, reject) => {
-        const req = indexedDB.open("roque_music_db", 1);
-        req.onupgradeneeded = () => req.result.createObjectStore("handles");
+        const req = indexedDB.open("roque_music_db_v2", 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains("handles")) db.createObjectStore("handles");
+          if (!db.objectStoreNames.contains("songs")) db.createObjectStore("songs", { keyPath: "id" });
+        };
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => reject(req.error);
       });
@@ -217,19 +405,59 @@
 
     async function saveDirHandle(handle) {
       if (!handle) return;
-      const db = await openHandleDB();
+      const db = await openAppDB();
       const tx = db.transaction("handles", "readwrite");
       tx.objectStore("handles").put(handle, "musicDir");
     }
 
     async function getDirHandle() {
-      const db = await openHandleDB();
+      const db = await openAppDB();
       return new Promise((resolve) => {
         const tx = db.transaction("handles", "readonly");
         const req = tx.objectStore("handles").get("musicDir");
         req.onsuccess = () => resolve(req.result || null);
         req.onerror = () => resolve(null);
       });
+    }
+
+    async function persistSongsToDB(items) {
+      const db = await openAppDB();
+      const tx = db.transaction("songs", "readwrite");
+      const store = tx.objectStore("songs");
+      for (const item of items) {
+        if (item.blob) {
+          store.put({ id: item.id, title: item.title, artist: item.artist, blob: item.blob });
+        }
+      }
+    }
+
+    async function loadSavedSongsFromDB() {
+      const db = await openAppDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction("songs", "readonly");
+        const req = tx.objectStore("songs").getAll();
+        req.onsuccess = () => {
+          const rows = (req.result || []).map((r) => ({
+            id: r.id,
+            title: r.title,
+            artist: r.artist || "Guardada en app",
+            url: URL.createObjectURL(r.blob)
+          }));
+          resolve(rows);
+        };
+        req.onerror = () => resolve([]);
+      });
+    }
+
+    async function clearSavedSongsDB() {
+      const db = await openAppDB();
+      const tx = db.transaction("songs", "readwrite");
+      tx.objectStore("songs").clear();
+      state.tracks = [];
+      state.currentIndex = -1;
+      audio.removeAttribute("src");
+      pausePlayback();
+      renderLibrary();
     }
 
     function ensureAudioEngine() {
@@ -274,12 +502,12 @@
       osc.type = "sawtooth";
       osc.frequency.value = freq;
       env.gain.setValueAtTime(0.001, ctx.currentTime);
-      env.gain.exponentialRampToValueAtTime(0.06 * state.volume, ctx.currentTime + 0.02);
-      env.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.28);
+      env.gain.exponentialRampToValueAtTime(0.05 * state.volume, ctx.currentTime + 0.02);
+      env.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.26);
       osc.connect(env);
       env.connect(gainNode || ctx.destination);
       osc.start();
-      osc.stop(ctx.currentTime + 0.3);
+      osc.stop(ctx.currentTime + 0.28);
     }
 
     function startPlayback() {
@@ -292,11 +520,11 @@
         audio.play().then(() => {
           document.getElementById("statusText").textContent = "Reproduciendo audio local";
         }).catch(() => {
-          document.getElementById("statusText").textContent = "Formato no soportado · Modo synth";
+          document.getElementById("statusText").textContent = "Modo synth activo";
           synthInterval = setInterval(playSynthStep, 320);
         });
       } else {
-        document.getElementById("statusText").textContent = "Modo synth activo (sin MP3)";
+        document.getElementById("statusText").textContent = "Modo synth activo";
         playSynthStep();
         synthInterval = setInterval(playSynthStep, 320);
       }
@@ -327,7 +555,7 @@
           out.push({
             id: `${entry.name}_${file.size}_${file.lastModified}`,
             title: entry.name.replace(/\.[^.]+$/, ""),
-            artist: "Almacenamiento local",
+            artist: "Carpeta local",
             url: URL.createObjectURL(file)
           });
         } else if (entry.kind === "directory") {
@@ -360,24 +588,26 @@
           renderLibrary();
           selectTrack(0);
         }
-      } catch (err) {
-        document.getElementById("statusText").textContent = "Permiso cancelado · Usa + Música";
+      } catch (_) {
+        document.getElementById("statusText").textContent = "Usa + Música para agregar canciones";
       }
     }
 
-    function addFilesToLibrary(fileList) {
+    async function addFilesToLibrary(fileList) {
       const incoming = Array.from(fileList)
         .filter((f) => f.type.startsWith("audio/") || AUDIO_EXT.test(f.name))
         .map((f) => ({
           id: `${f.name}_${f.size}_${f.lastModified}`,
           title: f.name.replace(/\.[^.]+$/, ""),
-          artist: "Archivo local",
+          artist: "Guardada en app",
+          blob: f,
           url: URL.createObjectURL(f)
         }));
       if (!incoming.length) return;
       const map = new Map(state.tracks.map((t) => [t.id, t]));
       incoming.forEach((t) => map.set(t.id, t));
       state.tracks = Array.from(map.values());
+      await persistSongsToDB(incoming);
       renderLibrary();
       if (state.currentIndex === -1) selectTrack(0);
     }
@@ -391,7 +621,7 @@
         Object.entries(state.playlists).forEach(([name, ids]) => {
           const row = document.createElement("div");
           row.className = "song-item";
-          row.innerHTML = `<span>📁 ${name} (${ids.length})</span><button class="btn">Abrir</button>`;
+          row.innerHTML = `<span class="song-title">📁 ${name} (${ids.length})</span><button class="btn">Abrir</button>`;
           row.querySelector("button").onclick = () => {
             state.activePlaylist = name;
             state.tab = "songs";
@@ -407,7 +637,7 @@
         : state.tracks;
 
       if (!list.length) {
-        box.innerHTML = `<div style="font-size:11px;color:var(--muted);">Toca <strong>Carpeta</strong> o <strong>+ Música</strong> para listar las canciones de tu teléfono.</div>`;
+        box.innerHTML = `<div style="font-size:11px;color:var(--muted);">Toca <strong>+ Música</strong> (puedes seleccionar varias a la vez) para guardarlas y verlas automáticamente al abrir.</div>`;
         return;
       }
 
@@ -415,10 +645,9 @@
         const realIdx = state.tracks.findIndex((t) => t.id === track.id);
         const item = document.createElement("div");
         item.className = `song-item ${realIdx === state.currentIndex ? "active" : ""}`;
-        const plNames = Object.keys(state.playlists);
-        const opts = plNames.map((p) => `<option value="${p}">${p}</option>`).join("");
+        const opts = Object.keys(state.playlists).map((p) => `<option value="${p}">${p}</option>`).join("");
         item.innerHTML = `
-          <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${track.title}</span>
+          <span class="song-title">${track.title}</span>
           <select title="Agregar a lista"><option value="">+ Lista</option>${opts}</select>
         `;
         item.onclick = () => selectTrack(realIdx);
@@ -476,8 +705,10 @@
       if (!state.tracks.length) return;
       selectTrack((state.currentIndex - 1 + state.tracks.length) % state.tracks.length);
     };
+    document.getElementById("prevTop").onclick = () => document.getElementById("prevBtn").click();
     document.getElementById("grantFolderBtn").onclick = () => grantMusicFolder(false);
     document.getElementById("regrantBtn").onclick = () => grantMusicFolder(true);
+    document.getElementById("clearLibraryBtn").onclick = clearSavedSongsDB;
     document.getElementById("pickSongs").onchange = (e) => addFilesToLibrary(e.target.files);
     document.getElementById("tabSongs").onclick = () => { state.tab = "songs"; state.activePlaylist = null; renderLibrary(); };
     document.getElementById("tabLists").onclick = () => { state.tab = "lists"; renderLibrary(); };
@@ -538,20 +769,33 @@
         el.style.backgroundImage = `url(${bg})`;
         el.classList.add("active");
       }
+
       renderBands();
+
+      // 1) Cargar automáticamente canciones ya guardadas en IndexedDB
+      const savedSongs = await loadSavedSongsFromDB();
+      if (savedSongs.length) {
+        state.tracks = savedSongs;
+        document.getElementById("statusText").textContent = `Biblioteca lista (${savedSongs.length})`;
+      } else {
+        document.getElementById("statusText").textContent = "Listo · Toca + Música";
+      }
       renderLibrary();
 
-      // Intento automático al abrir si ya existía permiso de carpeta guardado
+      // 2) Intentar carpeta autorizada si el navegador lo permite
       if ("showDirectoryPicker" in window) {
-        const handle = await getDirHandle();
-        if (handle && (await handle.queryPermission({ mode: "read" })) === "granted") {
-          const found = await scanDirectory(handle);
-          if (found.length) {
-            state.tracks = found;
-            renderLibrary();
+        try {
+          const handle = await getDirHandle();
+          if (handle && (await handle.queryPermission({ mode: "read" })) === "granted") {
+            const found = await scanDirectory(handle);
+            if (found.length) {
+              state.tracks = found;
+              renderLibrary();
+            }
           }
-        }
+        } catch (_) {}
       }
+
       if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
     })();
   </script>
