@@ -1,4 +1,4 @@
-const CACHE_NAME = "roque-music-app-v2";
+const CACHE_NAME = "roque-music-app-v3";
 const ASSETS = [
   "./",
   "./index.html",
@@ -20,7 +20,9 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
-        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+        keys
+          .filter((k) => k !== CACHE_NAME)
+          .map((k) => caches.delete(k))
       )
     )
   );
