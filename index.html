@@ -4,16 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#9b5cff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Roque Music App" />
   <title>Roque Music App</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
   <style>
     :root {
       --accent: #b84dff;
       --accent-2: #00f5ff;
-      --glow: rgba(184, 77, 255, 0.65);
-      --glow-intensity: 1.25;
-      --card-border: rgba(255, 255, 255, 0.16);
+      --glow: rgba(184, 77, 255, 0.72);
+      --glow-intensity: 1.35;
+      --card-border: rgba(255, 255, 255, 0.17);
       --surface: rgba(18, 11, 34, 0.78);
       --text: #f7f4ff;
       --muted: #b8add6;
@@ -30,6 +34,7 @@
       max-width: 100vw;
       height: 100dvh;
       overflow: hidden;
+      overscroll-behavior: none;
       background: #07050e;
       color: var(--text);
       font-family: system-ui, -apple-system, sans-serif;
@@ -42,8 +47,8 @@
       position: fixed;
       inset: 0;
       z-index: 0;
-      background: radial-gradient(circle at 20% 10%, rgba(184,77,255,0.42), transparent 45%),
-                  radial-gradient(circle at 85% 20%, rgba(0,245,255,0.28), transparent 45%),
+      background: radial-gradient(circle at 20% 10%, rgba(184,77,255,0.48), transparent 45%),
+                  radial-gradient(circle at 85% 20%, rgba(0,245,255,0.32), transparent 45%),
                   linear-gradient(165deg, #16092d 0%, #0d081a 55%, #07050d 100%);
     }
 
@@ -55,9 +60,10 @@
       background-size: cover;
       background-position: center;
       pointer-events: none;
+      transition: opacity 0.3s ease;
     }
 
-    .bg-photo.active { opacity: 0.42; }
+    .bg-photo.active { opacity: 0.44; }
 
     .app-frame {
       position: relative;
@@ -68,17 +74,18 @@
       height: 100dvh;
       overflow: hidden;
       display: grid;
-      grid-template-rows: auto auto auto minmax(96px, 1fr) auto auto auto;
+      grid-template-rows: auto auto auto minmax(90px, 1fr) auto auto auto;
       gap: 6px;
       padding: 8px 10px max(8px, env(safe-area-inset-bottom));
       background: var(--surface);
       backdrop-filter: blur(18px);
       border: 1px solid var(--card-border);
+      box-shadow: 0 0 calc(28px * var(--glow-intensity)) var(--glow);
     }
 
     @media (min-width: 520px) {
       .app-frame {
-        height: min(94dvh, 880px);
+        height: min(94dvh, 890px);
         border-radius: 28px;
       }
     }
@@ -120,8 +127,20 @@
       border: none;
     }
 
-    .tabs { display: flex; gap: 5px; min-width: 0; }
+    .tabs { display: flex; gap: 6px; min-width: 0; }
     .tab.active { border-color: var(--accent-2); color: var(--accent-2); }
+
+    .playlist-create-row {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+      margin-top: 5px;
+    }
+
+    .playlist-create-row input[type="text"] {
+      flex: 1;
+      max-width: none;
+    }
 
     .library-box {
       overflow-y: auto;
@@ -158,11 +177,19 @@
       white-space: nowrap;
     }
 
+    .eq-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
     .bands {
       display: grid;
       grid-template-columns: repeat(10, minmax(0, 1fr));
       gap: 2px;
-      height: 58px;
+      height: 56px;
       align-items: end;
       width: 100%;
     }
@@ -178,7 +205,7 @@
       writing-mode: vertical-lr;
       direction: rtl;
       width: 12px;
-      height: 44px;
+      height: 42px;
       accent-color: var(--accent-2);
     }
 
@@ -190,7 +217,7 @@
 
     .eq-foot {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr)) 48px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 5px;
       align-items: center;
       margin-top: 5px;
@@ -207,23 +234,26 @@
       width: 100%;
       min-width: 0;
       margin: 0;
+      accent-color: var(--accent);
     }
 
-    .bass-wheel {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 2px solid var(--accent-2);
-      background: rgba(0,245,255,0.16);
-      color: #fff;
-      font-size: 8px;
-      font-weight: 800;
+    .bass-bar-box {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      cursor: ns-resize;
-      padding: 0;
+      gap: 8px;
+      margin-top: 6px;
+      padding: 5px 8px;
+      border-radius: 12px;
+      background: rgba(0, 245, 255, 0.08);
+      border: 1px solid rgba(0, 245, 255, 0.35);
+      box-shadow: 0 0 calc(12px * var(--glow-intensity)) rgba(0, 245, 255, 0.22);
+    }
+
+    .bass-bar-box input[type="range"] {
+      flex: 1;
+      min-width: 0;
+      accent-color: var(--accent-2);
+      cursor: pointer;
     }
 
     .transport {
@@ -245,7 +275,7 @@
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #090512;
       cursor: pointer;
-      box-shadow: 0 0 calc(22px * var(--glow-intensity)) var(--glow);
+      box-shadow: 0 0 calc(24px * var(--glow-intensity)) var(--glow);
     }
 
     .drawer {
@@ -306,12 +336,14 @@
       <label class="btn">+ Música<input type="file" id="pickSongs" accept="audio/*" multiple hidden /></label>
     </section>
 
-    <section class="glass row">
-      <div class="tabs">
-        <button class="btn tab active" id="tabSongs">Canciones (<span id="songCount">0</span>)</button>
-        <button class="btn tab" id="tabLists">Listas</button>
-      </div>
+    <section class="glass">
       <div class="row">
+        <div class="tabs">
+          <button class="btn tab active" id="tabSongs">Canciones (<span id="songCount">0</span>)</button>
+          <button class="btn tab" id="tabLists">Listas</button>
+        </div>
+      </div>
+      <div class="playlist-create-row">
         <input type="text" id="newPlaylistName" placeholder="Nueva lista..." />
         <button class="btn" id="createPlaylistBtn">Crear</button>
       </div>
@@ -320,11 +352,20 @@
     <section class="glass library-box" id="libraryBox"></section>
 
     <section class="glass">
+      <div class="eq-head">
+        <span style="font-size:10px;color:var(--muted);font-weight:700;">ECUALIZADOR 10 BANDAS</span>
+        <div class="row" style="gap:4px;">
+          <button class="btn" id="presetBass">Graves+</button>
+          <button class="btn" id="resetEqBtn">Reiniciar EQ</button>
+        </div>
+      </div>
+
       <div class="bands" id="bands"></div>
+
       <div class="eq-foot">
         <div class="glass knob-box">
           <div style="font-size:8.5px;color:var(--muted);">GRAVES</div>
-          <input type="range" id="knobLow" min="-12" max="12" value="2" />
+          <input type="range" id="knobLow" min="-12" max="12" value="0" />
         </div>
         <div class="glass knob-box">
           <div style="font-size:8.5px;color:var(--muted);">MEDIOS</div>
@@ -332,9 +373,16 @@
         </div>
         <div class="glass knob-box">
           <div style="font-size:8.5px;color:var(--muted);">AGUDOS</div>
-          <input type="range" id="knobHigh" min="-12" max="12" value="2" />
+          <input type="range" id="knobHigh" min="-12" max="12" value="0" />
         </div>
-        <button class="bass-wheel" id="bassWheel"><span>BAJO</span><strong id="bassVal">50%</strong></button>
+      </div>
+
+      <div class="bass-bar-box">
+        <span style="font-size:10px;font-weight:800;color:var(--accent-2);white-space:nowrap;">
+          BAJO <strong id="bassVal">50%</strong>
+        </span>
+        <input type="range" id="bassBar" min="0" max="100" value="50" />
+        <button class="btn primary" id="bassMaxBtn" style="padding:3px 7px;font-size:10px;">MÁX</button>
       </div>
     </section>
 
@@ -356,7 +404,7 @@
   <aside class="drawer" id="drawer">
     <div class="drawer-sheet">
       <div class="row">
-        <strong>Ajustes · Roque Music App</strong>
+        <strong>Ajustes · Roque Music App v4</strong>
         <button class="btn" id="closeMenu">Cerrar</button>
       </div>
       <div class="row" style="flex-wrap:wrap;">
@@ -365,12 +413,19 @@
         <button class="btn" id="regrantBtn">Reautorizar carpeta</button>
         <button class="btn" id="clearLibraryBtn">Vaciar guardadas</button>
       </div>
+      <div class="row">
+        <button class="btn" id="dlIcon192">Descargar icon-192.png</button>
+        <button class="btn" id="dlIcon512">Descargar icon-512.png</button>
+        <button class="btn primary" id="installPwaBtn">Instalar App</button>
+      </div>
       <label style="font-size:11px;">Volumen <input type="range" id="volInput" min="0" max="1" step="0.02" value="0.9" style="width:100%;" /></label>
     </div>
   </aside>
 
   <script>
     const FREQS = [32,64,125,250,500,1000,2000,4000,8000,16000];
+    const FLAT_EQ = [0,0,0,0,0,0,0,0,0,0];
+    const BASS_BOOST_EQ = [8,7,5,3,1,0,0,0,1,1];
     const AUDIO_EXT = /\.(mp3|wav|ogg|m4a|flac|aac|opus|webm)$/i;
 
     const state = {
@@ -389,6 +444,7 @@
     audio.preload = "auto";
     let ctx, mediaSource, filters = [], bassFilter, compressor, gainNode;
     let synthInterval = null, synthStep = 0;
+    let deferredInstall = null;
 
     function openAppDB() {
       return new Promise((resolve, reject) => {
@@ -637,7 +693,7 @@
         : state.tracks;
 
       if (!list.length) {
-        box.innerHTML = `<div style="font-size:11px;color:var(--muted);">Toca <strong>+ Música</strong> (puedes seleccionar varias a la vez) para guardarlas y verlas automáticamente al abrir.</div>`;
+        box.innerHTML = `<div style="font-size:11px;color:var(--muted);">Toca <strong>+ Música</strong> para guardar canciones y verlas automáticamente al abrir.</div>`;
         return;
       }
 
@@ -676,25 +732,90 @@
         inp.oninput = () => {
           state.eq[i] = Number(inp.value);
           if (filters[i]) filters[i].gain.value = state.eq[i];
+          saveEqPrefs();
         };
         const lbl = document.createElement("span");
         lbl.textContent = hz >= 1000 ? `${hz / 1000}k` : hz;
         d.append(inp, lbl);
         wrap.appendChild(d);
       });
+      syncEqControls();
     }
 
-    const bassWheel = document.getElementById("bassWheel");
-    let dragY = null;
-    bassWheel.onpointerdown = (e) => { dragY = e.clientY; bassWheel.setPointerCapture(e.pointerId); };
-    bassWheel.onpointermove = (e) => {
-      if (dragY === null) return;
-      state.bass = Math.max(0, Math.min(100, state.bass + (dragY - e.clientY) * 0.9));
-      dragY = e.clientY;
+    function saveEqPrefs() {
+      localStorage.setItem("roque_eq_prefs", JSON.stringify({ eq: state.eq, bass: state.bass }));
+    }
+
+    function syncEqControls() {
+      const bandInputs = document.querySelectorAll("#bands input[type='range']");
+      bandInputs.forEach((inp, i) => {
+        inp.value = state.eq[i];
+        if (filters[i]) filters[i].gain.value = state.eq[i];
+      });
+
+      const low = Math.round((state.eq[0] + state.eq[1] + state.eq[2]) / 3);
+      const mid = Math.round((state.eq[3] + state.eq[4] + state.eq[5] + state.eq[6]) / 4);
+      const high = Math.round((state.eq[7] + state.eq[8] + state.eq[9]) / 3);
+
+      document.getElementById("knobLow").value = low;
+      document.getElementById("knobMid").value = mid;
+      document.getElementById("knobHigh").value = high;
+
+      document.getElementById("bassBar").value = Math.round(state.bass);
       document.getElementById("bassVal").textContent = `${Math.round(state.bass)}%`;
       if (bassFilter) bassFilter.gain.value = (state.bass / 100) * 18;
+      saveEqPrefs();
+    }
+
+    function applyToneGroup(indices, value) {
+      indices.forEach((idx) => { state.eq[idx] = value; });
+      syncEqControls();
+    }
+
+    function makeIconDataUrl(size) {
+      const c = document.createElement("canvas");
+      c.width = size; c.height = size;
+      const g = c.getContext("2d");
+      const grad = g.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, "#190938");
+      grad.addColorStop(1, "#080512");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, size, size);
+      g.strokeStyle = "#00f5ff";
+      g.lineWidth = Math.max(6, size * 0.04);
+      g.beginPath();
+      g.arc(size / 2, size / 2, size * 0.34, 0, Math.PI * 2);
+      g.stroke();
+      g.fillStyle = "#fff";
+      g.font = `900 ${Math.round(size * 0.28)}px sans-serif`;
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.fillText("R", size / 2, size / 2 + size * 0.02);
+      return c.toDataURL("image/png");
+    }
+
+    function downloadPng(size, filename) {
+      const a = document.createElement("a");
+      a.href = makeIconDataUrl(size);
+      a.download = filename;
+      a.click();
+    }
+
+    document.getElementById("resetEqBtn").onclick = () => {
+      state.eq = [...FLAT_EQ];
+      state.bass = 0;
+      syncEqControls();
     };
-    bassWheel.onpointerup = () => { dragY = null; };
+    document.getElementById("presetBass").onclick = () => {
+      state.eq = [...BASS_BOOST_EQ];
+      state.bass = 85;
+      syncEqControls();
+    };
+    document.getElementById("knobLow").oninput = (e) => applyToneGroup([0,1,2], Number(e.target.value));
+    document.getElementById("knobMid").oninput = (e) => applyToneGroup([3,4,5,6], Number(e.target.value));
+    document.getElementById("knobHigh").oninput = (e) => applyToneGroup([7,8,9], Number(e.target.value));
+    document.getElementById("bassBar").oninput = (e) => { state.bass = Number(e.target.value); syncEqControls(); };
+    document.getElementById("bassMaxBtn").onclick = () => { state.bass = 100; syncEqControls(); };
 
     document.getElementById("playBtn").onclick = () => state.playing ? pausePlayback() : startPlayback();
     document.getElementById("nextBtn").onclick = () => {
@@ -757,12 +878,23 @@
       localStorage.removeItem("roque_bg_photo");
       document.getElementById("bgPhoto").classList.remove("active");
     };
+    document.getElementById("dlIcon192").onclick = () => downloadPng(192, "icon-192.png");
+    document.getElementById("dlIcon512").onclick = () => downloadPng(512, "icon-512.png");
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstall = e; });
+    document.getElementById("installPwaBtn").onclick = async () => {
+      if (deferredInstall) { deferredInstall.prompt(); deferredInstall = null; }
+      else alert("Usa 'Agregar a pantalla de inicio' en el menú de tu navegador.");
+    };
 
     (async () => {
       try {
         const savedPl = JSON.parse(localStorage.getItem("roque_playlists") || "null");
         if (savedPl) state.playlists = savedPl;
+        const savedEq = JSON.parse(localStorage.getItem("roque_eq_prefs") || "null");
+        if (savedEq?.eq?.length === 10) state.eq = savedEq.eq;
+        if (typeof savedEq?.bass === "number") state.bass = savedEq.bass;
       } catch (_) {}
+
       const bg = localStorage.getItem("roque_bg_photo");
       if (bg) {
         const el = document.getElementById("bgPhoto");
@@ -772,7 +904,6 @@
 
       renderBands();
 
-      // 1) Cargar automáticamente canciones ya guardadas en IndexedDB
       const savedSongs = await loadSavedSongsFromDB();
       if (savedSongs.length) {
         state.tracks = savedSongs;
@@ -782,7 +913,6 @@
       }
       renderLibrary();
 
-      // 2) Intentar carpeta autorizada si el navegador lo permite
       if ("showDirectoryPicker" in window) {
         try {
           const handle = await getDirHandle();
