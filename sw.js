@@ -1,4 +1,4 @@
-const CACHE_NAME = "roque-music-app-v3";
+const CACHE_NAME = "roque-music-app-v4";
 const ASSETS = [
   "./",
   "./index.html",
